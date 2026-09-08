@@ -4,13 +4,7 @@ defmodule LibwbxmlRoundtripTest do
   @fixture Path.expand("fixtures/sync_initial_no_events.xml", __DIR__)
 
   setup_all do
-    build_path = Mix.Project.build_path()
-    priv_dir = Path.join(build_path, "lib/libwbxml/priv/")
-    Application.put_env(:libwbxml, :libwbxml_dir, priv_dir)
-    Libwbxml.load_nif()
-
-    xml = File.read!(@fixture)
-    {:ok, xml: xml}
+    {:ok, xml: File.read!(@fixture)}
   end
 
   defp valid_string?(string) do
@@ -50,9 +44,9 @@ defmodule LibwbxmlRoundtripTest do
     assert is_binary(wbxml) and byte_size(wbxml) > 0
 
     {:ok, decoded} = Libwbxml.decode(wbxml)
-    decoded_str = to_string(decoded)
+    assert is_binary(decoded)
 
-    assert valid_string?(decoded_str)
-    assert well_formed_tags?(decoded_str)
+    assert valid_string?(decoded)
+    assert well_formed_tags?(decoded)
   end
 end
