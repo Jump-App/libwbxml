@@ -1,7 +1,7 @@
 defmodule Libwbxml.MixProject do
   use Mix.Project
 
-  @version "0.1.0"
+  @version "0.2.0"
   @source_url "https://github.com/Jump-App/libwbxml"
 
   def project do
@@ -9,39 +9,51 @@ defmodule Libwbxml.MixProject do
       app: :libwbxml,
       version: @version,
       elixir: "~> 1.19",
-      elixirc_paths: ["lib"],
+      elixirc_paths: elixirc_paths(Mix.env()),
+      test_ignore_filters: [&String.starts_with?(&1, "test/fixtures/")],
       start_permanent: Mix.env() == :prod,
-      compilers: [:elixir_make] ++ Mix.compilers(),
-      make_clean: ["clean"],
-      make_force_build: System.get_env("LIBWBXML_FORCE_BUILD") == "true",
-      make_precompiler: {:nif, CCPrecompiler},
-      make_precompiler_filename: "wbxml_nif",
-      make_precompiler_url: "#{@source_url}/releases/download/v#{@version}/@{artefact_filename}",
+      description: description(),
       package: package(),
+      docs: docs(),
       deps: deps()
     ]
   end
 
+  # The XML reader parses with OTP's xmerl (:xmerl_sax_parser).
+  def application do
+    [extra_applications: [:xmerl]]
+  end
+
+  defp elixirc_paths(:test), do: ["lib", "test/support"]
+  defp elixirc_paths(_), do: ["lib"]
+
   defp deps do
     [
-      {:elixir_make, "~> 0.9.0", runtime: false},
-      {:cc_precompiler, "~> 0.1", runtime: false}
+      {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]
+  end
+
+  defp description do
+    "Pure-Elixir WBXML encoder/decoder: a port of libwbxml 0.11.10 with the " <>
+      "same token tables and byte-identical output (ActiveSync, SyncML, WML, " <>
+      "SI/SL, Wireless Village and 20 more languages)."
   end
 
   defp package do
     [
-      files: [
-        "lib",
-        "native",
-        "vendor",
-        "checksum.exs",
-        "Makefile",
-        "mix.exs",
-        "README.md"
-      ],
+      files: ["lib", "mix.exs", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"],
       maintainers: ["Jump AI"],
-      licenses: ["MIT"]
+      licenses: ["LGPL-2.1-or-later"],
+      links: %{"GitHub" => @source_url}
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      source_url: @source_url,
+      source_ref: "v#{@version}",
+      extras: ["README.md", "CHANGELOG.md"]
     ]
   end
 end

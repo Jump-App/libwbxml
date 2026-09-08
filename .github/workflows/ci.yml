@@ -9,7 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MIX_ENV: test
-      LIBWBXML_FORCE_BUILD: true
 
     steps:
       - name: Checkout repository
@@ -21,13 +20,11 @@ jobs:
           version-file: .tool-versions
           version-type: strict
 
-      - name: Install native dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libexpat1-dev
-
       - name: Install dependencies
         run: mix deps.get
+
+      - name: Compile
+        run: mix compile --warnings-as-errors
 
       - name: Run tests
         run: mix test --warnings-as-errors

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE o-ex:rights PUBLIC "-//OMA//DTD DRMREL 1.0//EN" "http://www.openmobilealliance.org/DTD/drmrel10.dtd">
+<rights>
+<context>
+<version>1.0</version>
+</context>
+<agreement>
+<asset>
+<context>
+<uid>cid:4567829547@foo.com</uid>
+</context>
+</asset>
+<permission>
+<play/>
+</permission>
+</agreement>
+</rights>

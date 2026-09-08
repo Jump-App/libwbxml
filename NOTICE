@@ -1,0 +1,33 @@
+libwbxml for Elixir
+Elixir port Copyright (C) 2026 Jump AI
+
+This package is a derivative work of libwbxml, the WBXML Library
+(https://github.com/libwbxml/libwbxml), version 0.11.10, tag
+libwbxml-0.11.10, commit e58b1f19f11dbadff53e5b486b8c4b16639a656a:
+
+  libwbxml, the WBXML Library.
+  Copyright (C) 2002-2008 Aymerick Jehanne <aymerick@jehanne.org>
+  Copyright (C) 2008-2011 Michael Bell <michael.bell@opensync.org>
+  Copyright (C) 2011,2014 Michael Bell <michael.bell@web.de>
+  Copyright (c) 2022 Open Mobile Platform LLC.
+
+The token tables (lib/libwbxml/tables/generated/) were generated from
+upstream's wbxml_tables.c, the encoder, parser, XML reader/writer, charset,
+base64 and error modules are ports of the corresponding upstream C sources,
+and the test fixtures under test/fixtures/upstream/ and test/fixtures/fuzz/
+are upstream's test documents.
+
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library (see the LICENSE file); if not, write
+to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+Boston, MA  02110-1301  USA

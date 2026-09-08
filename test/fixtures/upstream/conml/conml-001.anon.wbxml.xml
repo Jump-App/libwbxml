@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE ConML PUBLIC "-//CONML//DTD ConML//EN" "http://www.nokia.com/">
+<ConML>
+<Execute>
+<Install>
+<Name>C:\Temp\MyApp</Name>
+<InstParams/>
+</Install>
+</Execute>
+</ConML>

@@ -4,16 +4,7 @@ defmodule LibwbxmlTest do
   @xml_fixture Path.expand("fixtures/ping_status_1.xml", __DIR__)
 
   setup_all do
-    build_path = Mix.Project.build_path()
-
-    # Point the Libwbxml module to the freshly-built NIF and force (re)load.
-    priv_dir = Path.join(build_path, "lib/libwbxml/priv/")
-    Application.put_env(:libwbxml, :libwbxml_dir, priv_dir)
-    Libwbxml.load_nif()
-
-    xml = File.read!(@xml_fixture)
-
-    {:ok, xml: xml}
+    {:ok, xml: File.read!(@xml_fixture)}
   end
 
   describe "encode/1" do
@@ -29,17 +20,17 @@ defmodule LibwbxmlTest do
       {:ok, wbxml} = Libwbxml.encode(xml)
       assert {:ok, decoded_xml} = Libwbxml.decode(wbxml)
 
-      decoded_str = to_string(decoded_xml)
-
-      assert decoded_str =~ "<Ping"
-      assert decoded_str =~ "<Status>1</Status>"
+      assert is_binary(decoded_xml)
+      assert decoded_xml =~ "<Ping"
+      assert decoded_xml =~ "<Status>1</Status>"
     end
   end
 
   # Additional error-handling coverage
   describe "decode/1 error handling" do
-    test "returns error for invalid data" do
-      assert {:error, _} = Libwbxml.decode(<<1, 2, 3, 4>>)
+    test "returns an error reason atom for invalid data" do
+      assert {:error, reason} = Libwbxml.decode(<<1, 2, 3, 4>>)
+      assert reason in Libwbxml.Error.reasons()
     end
   end
 end
