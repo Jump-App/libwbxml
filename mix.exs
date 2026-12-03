@@ -1,7 +1,7 @@
 defmodule Libwbxml.MixProject do
   use Mix.Project
 
-  @version "0.1.0"
+  @version "0.1.1"
   @source_url "https://github.com/Jump-App/libwbxml"
 
   def project do
@@ -16,6 +16,8 @@ defmodule Libwbxml.MixProject do
       make_force_build: System.get_env("LIBWBXML_FORCE_BUILD") == "true",
       make_precompiler: {:nif, CCPrecompiler},
       make_precompiler_filename: "wbxml_nif",
+      # NIF 2.17 covers OTP 26-28; NIF 2.18 is OTP 29.
+      make_precompiler_nif_versions: [versions: ["2.17", "2.18"]],
       make_precompiler_url: "#{@source_url}/releases/download/v#{@version}/@{artefact_filename}",
       package: package(),
       deps: deps()
