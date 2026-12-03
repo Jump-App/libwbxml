@@ -5,8 +5,19 @@ on:
 
 jobs:
   test:
-    name: Build and test
+    name: Build and test (OTP ${{ matrix.otp }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - otp: "28.3"
+            elixir: "1.19.4"
+            lint: true
+          - otp: "29.1.3"
+            elixir: "1.20.5"
+
     env:
       MIX_ENV: test
       LIBWBXML_FORCE_BUILD: true
@@ -18,7 +29,8 @@ jobs:
       - name: Set up Elixir and Erlang
         uses: erlef/setup-beam@v1
         with:
-          version-file: .tool-versions
+          otp-version: ${{ matrix.otp }}
+          elixir-version: ${{ matrix.elixir }}
           version-type: strict
 
       - name: Install native dependencies
@@ -33,4 +45,5 @@ jobs:
         run: mix test --warnings-as-errors
 
       - name: Check formatting
+        if: matrix.lint
         run: mix format --check-formatted

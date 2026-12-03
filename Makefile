@@ -2,10 +2,13 @@ PRIV_DIR := $(MIX_APP_PATH)/priv
 TARGET_NAME := wbxml_nif
 TARGET_EXT := so
 TARGET_TRIPLET := $(if $(CC_PRECOMPILER_CURRENT_TARGET),$(CC_PRECOMPILER_CURRENT_TARGET),host)
-BUILD_DIR := $(CURDIR)/_build/native/$(MIX_ENV)/$(TARGET_TRIPLET)
+ERTS_INCLUDE_DIR ?= $(ERL_INCLUDE_DIR)
+# Key objects by ERTS version (e.g. erts-16.2) so switching OTP versions never
+# reuses objects compiled against another release's erl_nif.h.
+ERTS_TAG := $(notdir $(patsubst %/include,%,$(ERTS_INCLUDE_DIR)))
+BUILD_DIR := $(CURDIR)/_build/native/$(MIX_ENV)/$(TARGET_TRIPLET)/$(ERTS_TAG)
 OBJ_DIR := $(BUILD_DIR)/obj
 TARGET_PATH := $(PRIV_DIR)/$(TARGET_NAME).$(TARGET_EXT)
-ERTS_INCLUDE_DIR ?= $(ERL_INCLUDE_DIR)
 EXPAT_CFLAGS ?= $(shell pkg-config --cflags expat 2>/dev/null)
 EXPAT_LIBS ?= $(or $(shell pkg-config --libs expat 2>/dev/null),-lexpat)
 

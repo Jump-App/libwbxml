@@ -24,6 +24,11 @@ When release artifacts are available, `libwbxml` will prefer downloading a
 precompiled NIF for the current target. Set `LIBWBXML_FORCE_BUILD=true` to skip
 artifact download and force a local build from the vendored sources.
 
+Precompiled NIFs are published for NIF version 2.17 (OTP 26-28) and 2.18
+(OTP 29). To support a new OTP release, add its NIF version to
+`make_precompiler_nif_versions` in `mix.exs` and a matching OTP/Elixir entry
+to the matrices in `.github/workflows/release.yml` and `.github/workflows/ci.yml`.
+
 ## Compiler task
 
 * `mix compile` - builds native artefacts through `elixir_make`
